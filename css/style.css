@@ -1,0 +1,447 @@
+@layer base, components;
+
+/* ------------------------------
+    base（共通）
+-------------------------------- */
+@layer base {
+  :root {
+    --font-shinryu: "Noto Serif JP", serif;
+    --bg-black: oklch(0% 0 0);
+    --text-white: oklch(100% 0 0);
+    --nav-washi: oklch(98% 0.01 80 / 0.98);
+    --accent-red: oklch(55% 0.15 30);
+  }
+
+  html {
+    overflow: hidden;
+    height: 100%;
+  }
+
+  body {
+    background-color: var(--bg-black);
+    color: var(--text-white);
+    font-family: var(--font-shinryu);
+    margin: 0;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  @view-transition {
+    navigation: auto;
+  }
+
+  .vertical-text {
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+
+    font-size: 1.35rem; /* ← 統一サイズ */
+    line-height: 3;
+    letter-spacing: 0.12em;
+
+    color: oklch(95% 0 0);
+    text-shadow: 0 0 4px oklch(0% 0 0 / 0.35);
+  }
+}
+
+/* ------------------------------
+    components（共通）
+-------------------------------- */
+@layer components {
+  .site-container {
+    position: relative;
+    inline-size: 100vw;
+    block-size: 100dvh;
+  }
+
+  .main-visual {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+
+    .bg-image {
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+    }
+
+    .gradient-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to right,
+        transparent 30%,
+        var(--bg-black) 95%
+      );
+    }
+  }
+
+  .global-nav {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 60px;
+    inline-size: 40px;
+    background: var(--nav-washi);
+    z-index: 10;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-block: 120px;
+    box-shadow: 4px 0 15px oklch(0% 0 0 / 0.2);
+
+    ul {
+      writing-mode: vertical-rl;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      gap: 3.5rem;
+    }
+
+    a {
+      text-decoration: none;
+      color: oklch(10% 0 0);
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.5em;
+      transition: all 0.3s ease;
+
+      &:hover {
+        color: var(--accent-red);
+      }
+    }
+  }
+
+  .right-content {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    inline-size: 40%;
+    height: 100%;
+    z-index: 20;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    padding-inline-end: 60px;
+    padding-block: 60px 40px;
+  }
+
+  .logo-main {
+    a {
+      display: inline-block;
+      transition: all 0.3s ease;
+
+      &:hover {
+        opacity: 0.8;
+        transform: translateY(-2px);
+      }
+    }
+
+    .main-stamp {
+      inline-size: 130px;
+      block-size: auto;
+      view-transition-name: main-logo;
+    }
+  }
+
+  .shop-info-bottom {
+    margin-block-start: auto;
+    text-align: right;
+    font-size: 0.75rem;
+    line-height: 2;
+
+    address {
+      font-style: normal;
+    }
+
+    .brand-name-small {
+      font-size: 1.1rem;
+      margin-block-end: 15px;
+    }
+
+    .tel-small {
+      font-size: 1.2rem;
+      margin-block-start: 10px;
+      font-family: serif;
+    }
+  }
+}
+
+/* ------------------------------
+    concept.html 専用
+-------------------------------- */
+.concept-bg {
+  position: absolute;
+  inset: 0;
+  background: var(--bg-black);
+  z-index: 1;
+}
+
+.concept-scroll-wrapper {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 15%;
+  inset-inline-end: 15%;
+  z-index: 15;
+
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+
+  touch-action: pan-x;
+  -webkit-overflow-scrolling: touch;
+
+  scrollbar-width: thin;
+  scrollbar-color: oklch(40% 0 0) transparent;
+}
+
+.concept-block {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  font-size: 1.35rem; /* ← 統一 */
+  line-height: 3;
+  letter-spacing: 0.12em;
+  color: oklch(95% 0 0);
+  text-shadow: 0 0 4px oklch(0% 0 0 / 0.35);
+
+  scroll-snap-align: center;
+
+  padding-inline: 6rem;
+  white-space: nowrap;
+
+  border-inline-start: 1px solid oklch(20% 0 0 / 0.4);
+}
+
+.concept-heading {
+  font-size: 1.7rem;
+  margin-block-end: 3rem;
+  letter-spacing: 0.25em;
+  opacity: 0.9;
+  font-weight: 600;
+}
+
+.concept-sub {
+  margin-block-start: 3rem;
+  opacity: 0.8;
+  font-size: 1.1rem;
+}
+
+/* ------------------------------
+    daily.html 専用
+-------------------------------- */
+.daily-bg {
+  position: absolute;
+  inset: 0;
+  background: var(--bg-black);
+  z-index: 1;
+}
+
+body.daily .main-visual {
+  display: none;
+}
+
+/* ------------------------------
+    daily.html 専用
+-------------------------------- */
+.menu-scroll-wrapper {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 15%;
+  inset-inline-end: 15%;
+  z-index: 15;
+
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+
+  touch-action: pan-x;
+  -webkit-overflow-scrolling: touch;
+
+  scrollbar-width: thin;
+  scrollbar-color: oklch(40% 0 0) transparent;
+}
+
+.menu-block {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+
+  scroll-snap-align: center;
+
+  padding-inline: 4.5rem;
+  white-space: nowrap;
+
+  font-size: 1.35rem;
+  line-height: 3;
+  letter-spacing: 0.12em;
+
+  border-inline-start: 1px solid oklch(30% 0 0 / 0.25);
+
+  color: oklch(95% 0 0);
+  text-shadow: 0 0 4px oklch(0% 0 0 / 0.35);
+}
+
+.menu-heading {
+  font-size: 1.8rem;
+  margin-block-end: 2.2rem;
+  letter-spacing: 0.25em;
+  opacity: 0.95;
+  font-weight: 600;
+
+  color: oklch(90% 0.02 30);
+  text-shadow: 0 0 4px oklch(0% 0 0 / 0.35);
+}
+
+.menu-block p {
+  color: oklch(95% 0 0);
+}
+
+.menu-block p .desc {
+  color: oklch(80% 0 0);
+}
+
+.menu-note {
+  margin-block-start: 3rem;
+  font-size: 1rem;
+  opacity: 0.7;
+  line-height: 2.2;
+}
+
+/* ------------------------------
+    contact.html
+-------------------------------- */
+.contact-wrapper {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 20%;
+  inset-inline-end: 20%;
+  z-index: 15;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.contact-block {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+
+  font-size: 1.35rem;
+  line-height: 3;
+  letter-spacing: 0.12em;
+
+  color: oklch(95% 0 0);
+  text-shadow: 0 0 4px oklch(0% 0 0 / 0.35);
+}
+
+.contact-heading {
+  font-size: 1.8rem;
+  margin-block-end: 3rem;
+  letter-spacing: 0.25em;
+  opacity: 0.95;
+  font-weight: 600;
+  color: oklch(90% 0.02 30);
+}
+
+.contact-tel {
+  margin-block-start: 4rem;
+  font-size: 1.4rem;
+  letter-spacing: 0.15em;
+  opacity: 0.9;
+}
+
+/* ------------------------------
+    access.html 専用
+-------------------------------- */
+.access-bg {
+  position: absolute;
+  inset: 0;
+  background: var(--bg-black);
+  z-index: 1;
+}
+
+body.access .main-visual {
+  display: none;
+}
+
+.map-wrapper {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.map-frame {
+  inline-size: 60%;
+  block-size: 60%;
+  border: 1px solid oklch(30% 0 0 / 0.4);
+  overflow: hidden;
+}
+
+.map-frame iframe {
+  inline-size: 100%;
+  block-size: 100%;
+  border: none;
+  filter: grayscale(100%) brightness(0.8) contrast(1.1);
+}
+
+/* ------------------------------
+    access.html
+-------------------------------- */
+.access-text-wrapper {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 15%;
+  inset-inline-end: 15%;
+  z-index: 20;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  pointer-events: none;
+}
+
+.access-text-block {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+
+  font-size: 1.35rem;
+  line-height: 3;
+  letter-spacing: 0.12em;
+
+  color: oklch(95% 0 0);
+  text-shadow: 0 0 4px oklch(0% 0 0 / 0.35);
+
+  opacity: 0.9;
+}
+
+.access-heading {
+  font-size: 1.8rem;
+  margin-block-end: 3rem;
+  letter-spacing: 0.25em;
+  opacity: 0.95;
+  font-weight: 600;
+  color: oklch(90% 0.02 30);
+}
+
+.access-note {
+  margin-block-start: 4rem;
+  font-size: 1.1rem;
+  opacity: 0.75;
+}
